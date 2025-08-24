@@ -1,7 +1,9 @@
 package bd.dao;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import bd.entities.Funcionario;
@@ -11,35 +13,80 @@ public class FuncionarioDAO extends AbstractDAO<Funcionario>{
 	@Override
 	public void salvar(Funcionario funcionario) throws SQLException {
 		
-		Connection conn = getConnection();
-		String cpfSalvar = funcionario.getCpf();
-		String nomeSalvar = funcionario.getNome();
-		String funcaoSalvar = funcionario.getFuncao();
-		String divisaoSalvar = funcionario.getDivisao();
+		String querry = "INSERT INTO funcionario (cpf, nome, funcao, divisao) VALUES (?, ?, ?, ?);";
+		try (Connection conn = getConnection(); PreparedStatement stmt = conn.prepareStatement(querry); ) {
 		
-		String querry = "INSERT INTO funcionario (cpf, nome, funcao, divisao) VALUES (" + cpfSalvar + nomeSalvar + funcaoSalvar + divisaoSalvar + ");";
-		conn.createStatement().executeQuery(querry);
+		stmt.setString(1, funcionario.getCpf());
+		stmt.setString(2, funcionario.getNome());
+		stmt.setString(3, funcionario.getFuncao());
+		stmt.setString(4, funcionario.getDivisao());
 		
-	}
-
-	@Override
-	public List<Funcionario> pesquisar(Funcionario t) throws SQLException {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	@Override
-	public void atualizar(Funcionario t) throws SQLException {
-		// TODO Auto-generated method stub
+		stmt.executeUpdate();
+		
+		}
+		
+		catch (SQLException e) {
+			
+			System.out.println("Erro ao salvar funcionairo: " + e);
+		}
 		
 	}
 
 	@Override
-	public void deletar(Funcionario t) throws SQLException {
-		// TODO Auto-generated method stub
-		
+	public List<Funcionario> pesquisar(Funcionario funcionario) {
+	    List<Funcionario> funcionarios = new ArrayList<>();
+	    String query = "SELECT * FROM funcionario WHERE cpf = ?";
+	    
+	    try (Connection conn = getConnection(); 
+	         PreparedStatement stmt = conn.prepareStatement(query)) {
+	        
+	        stmt.setString(1, funcionario.getCpf());
+	        var rs = stmt.executeQuery();
+	        
+	        while (rs.next()) {
+	            Funcionario f = new Funcionario(
+	                rs.getString("cpf"),
+	                rs.getString("nome"),
+	                rs.getString("funcao"),
+	                rs.getString("divisao")
+	            );
+	            funcionarios.add(f);
+	        }
+	    } catch (SQLException e) {
+	        System.out.println("Erro ao pesquisar funcionário: " + e);
+	    }
+	    return funcionarios;
 	}
-	
-	
 
+	@Override
+	public void atualizar(Funcionario funcionario) {
+	    String query = "UPDATE funcionario SET nome = ?, funcao = ?, divisao = ? WHERE cpf = ?";
+	    
+	    try (Connection conn = getConnection(); 
+	         PreparedStatement stmt = conn.prepareStatement(query)) {
+	        
+	        stmt.setString(1, funcionario.getNome());
+	        stmt.setString(2, funcionario.getFuncao());
+	        stmt.setString(3, funcionario.getDivisao());
+	        stmt.setString(4, funcionario.getCpf());
+	        
+	        stmt.executeUpdate();
+	    } catch (SQLException e) {
+	        System.out.println("Erro ao atualizar funcionário: " + e);
+	    }
+	}
+
+	@Override
+	public void deletar(Funcionario funcionario) {
+	    String query = "DELETE FROM funcionario WHERE cpf = ?";
+	    
+	    try (Connection conn = getConnection(); 
+	         PreparedStatement stmt = conn.prepareStatement(query)) {
+	        
+	        stmt.setString(1, funcionario.getCpf());
+	        stmt.executeUpdate();
+	    } catch (SQLException e) {
+	        System.out.println("Erro ao deletar funcionário: " + e);
+	    }
+	}
 }

@@ -16,4 +16,13 @@ public enum Especie {
 	String getValor() {
 		return valor;
 	}
+	
+	 public static Especie fromString(String valor) {
+	        for (Especie e : Especie.values()) {
+	            if (e.getValor().equalsIgnoreCase(valor)) {
+	                return e;
+	            }
+	        }
+	        throw new IllegalArgumentException("Valor inválido para Especie: " + valor);
+	    }
 }

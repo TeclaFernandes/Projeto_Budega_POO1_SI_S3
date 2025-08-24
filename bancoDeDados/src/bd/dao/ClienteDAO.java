@@ -9,76 +9,72 @@ import java.util.List;
 
 import bd.entities.Cliente;
 
-public class ClienteDAO extends AbstractDAO<Cliente>{
+public class ClienteDAO extends AbstractDAO<Cliente> {
 
-	@Override
-	public void salvar(Cliente cliente) throws SQLException {
-		
-		Connection conn = getConnection();
-			
-		String querry = "INSERT INTO cliente (documento, nome) VALUES (?, ?);";
-		PreparedStatement stmt = conn.prepareStatement(querry);
-		
-		stmt.setString(1, cliente.getDocumento());
-		stmt.setString(2, cliente.getNome());
-		
-		stmt.executeUpdate();
-		
-	}
+    @Override
+    public void salvar(Cliente cliente) {
+        String querry = "INSERT INTO cliente (documento, nome) VALUES (?, ?);";
+        try (Connection conn = getConnection();
+             PreparedStatement stmt = conn.prepareStatement(querry)) {
 
-	@Override
-	public List<Cliente> pesquisar(Cliente cliente) throws SQLException {
-		
-		Cliente c = null;
-		List<Cliente> clientes = new ArrayList<Cliente>();
-		Connection conn = getConnection();		
-		
-		PreparedStatement stmt = conn.prepareStatement("SELECT * FROM cliente WHERE documento LIKE ?");
-		
-		stmt.setString(1, cliente.getDocumento());
-		ResultSet rs = stmt.executeQuery();
-		
-		if (rs.next()) {
-			c = new Cliente(rs.getString("documento"), rs.getString("nome"));
-			clientes.add(c);
-		}
-		
-		/* Passa tudo para uma lista, para acessar, basta colocar clientes[0] */
-		return clientes;
-		
-	}
+            stmt.setString(1, cliente.getDocumento());
+            stmt.setString(2, cliente.getNome());
+            stmt.executeUpdate();
 
-	@Override
-	public void atualizar(Cliente cliente) throws SQLException {
-		
-		Connection conn = getConnection();
-		
-		String querry = "UPDATE cliente SET nome = ? WHERE documento LIKE ?";
-		
-		PreparedStatement stmt = conn.prepareStatement(querry);
-		stmt.setString(1, cliente.getNome());
-		stmt.setString(2, cliente.getDocumento());
-		
-		stmt.executeUpdate();
-		
-		
-	}
+        } catch (SQLException e) {
+            System.out.println("Erro ao salvar cliente: " + e);
+        }
+    }
 
-	@Override
-	public void deletar(Cliente cliente) throws SQLException {
+    @Override
+    public List<Cliente> pesquisar(Cliente cliente) {
+        List<Cliente> clientes = new ArrayList<>();
+        String querry = "SELECT * FROM cliente WHERE documento = ?";
 
+        try (Connection conn = getConnection();
+             PreparedStatement stmt = conn.prepareStatement(querry)) {
 
-		Connection conn = getConnection();
-		
-		String querry = "DELETE FROM cliente WHERE documento = ?";
-		
-		PreparedStatement stmt = conn.prepareStatement(querry);
-		
-		stmt.setString(1, cliente.getDocumento());
-		
-		
-		
-	}
-	
-	
+            stmt.setString(1, cliente.getDocumento());
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    Cliente c = new Cliente(rs.getString("documento"), rs.getString("nome"));
+                    clientes.add(c);
+                }
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao pesquisar cliente: " + e);
+        }
+
+        return clientes;
+    }
+
+    @Override
+    public void atualizar(Cliente cliente) {
+        String querry = "UPDATE cliente SET nome = ? WHERE documento = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement stmt = conn.prepareStatement(querry)) {
+
+            stmt.setString(1, cliente.getNome());
+            stmt.setString(2, cliente.getDocumento());
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao atualizar cliente: " + e);
+        }
+    }
+
+    @Override
+    public void deletar(Cliente cliente) {
+        String querry = "DELETE FROM cliente WHERE documento = ?";
+        try (Connection conn = getConnection();
+             PreparedStatement stmt = conn.prepareStatement(querry)) {
+
+            stmt.setString(1, cliente.getDocumento());
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao deletar cliente: " + e);
+        }
+    }
 }

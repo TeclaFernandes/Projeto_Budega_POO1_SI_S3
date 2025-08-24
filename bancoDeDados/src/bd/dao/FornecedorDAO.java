@@ -1,44 +1,91 @@
 package bd.dao;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import bd.entities.Fornecedor;
 
-public class FornecedorDAO extends AbstractDAO<Fornecedor>{
+public class FornecedorDAO extends AbstractDAO<Fornecedor> {
 
-	@Override
-	public void salvar(Fornecedor fornecedor) throws SQLException {
+    @Override
+    public void salvar(Fornecedor fornecedor) {
+        String query = "INSERT INTO fornecedor (documento, nome, divisao) VALUES (?, ?, ?)";
 
-		Connection conn = getConnection();
-		String documentoSalvar = fornecedor.getDocumento();
-		String nomeSalvar = fornecedor.getNome();
-		String divisaoSalvar = fornecedor.getDivisao();
-		
-		String querry = "INSERT INTO fornecedor (documento, nome, divisao) VALUES (" + documentoSalvar + nomeSalvar + divisaoSalvar + ");";
-		conn.createStatement().executeQuery(querry);
-		
-	}
+        try (Connection conn = getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
 
-	@Override
-	public List<Fornecedor> pesquisar(Fornecedor t) throws SQLException {
-		// TODO Auto-generated method stub
-		return null;
-	}
+            stmt.setString(1, fornecedor.getDocumento());
+            stmt.setString(2, fornecedor.getNome());
+            stmt.setString(3, fornecedor.getDivisao());
 
-	@Override
-	public void atualizar(Fornecedor t) throws SQLException {
-		// TODO Auto-generated method stub
-		
-	}
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Erro ao salvar fornecedor: " + e);
+        }
+    }
 
-	@Override
-	public void deletar(Fornecedor t) throws SQLException {
-		// TODO Auto-generated method stub
-		
-	}
-	
-	
-	
+    @Override
+    public List<Fornecedor> pesquisar(Fornecedor fornecedor) {
+        List<Fornecedor> fornecedores = new ArrayList<>();
+        String query = "SELECT * FROM fornecedor WHERE nome LIKE ? OR documento = ?";
+
+        try (Connection conn = getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setString(1, "%" + fornecedor.getNome() + "%");
+            stmt.setString(2, fornecedor.getDocumento());
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                Fornecedor f = new Fornecedor(
+                        rs.getString("documento"),
+                        rs.getString("nome"),
+                        rs.getString("divisao")
+                );
+                fornecedores.add(f);
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao pesquisar fornecedores: " + e);
+        }
+
+        return fornecedores;
+    }
+
+    @Override
+    public void atualizar(Fornecedor fornecedor) {
+        String query = "UPDATE fornecedor SET nome = ?, divisao = ? WHERE documento = ?";
+
+        try (Connection conn = getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setString(1, fornecedor.getNome());
+            stmt.setString(2, fornecedor.getDivisao());
+            stmt.setString(3, fornecedor.getDocumento());
+
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            System.out.println("Erro ao atualizar fornecedor: " + e);
+        }
+    }
+
+    @Override
+    public void deletar(Fornecedor fornecedor) {
+        String query = "DELETE FROM fornecedor WHERE documento = ?";
+
+        try (Connection conn = getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+
+            stmt.setString(1, fornecedor.getDocumento());
+            stmt.executeUpdate();
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao deletar fornecedor: " + e);
+        }
+    }
 }
