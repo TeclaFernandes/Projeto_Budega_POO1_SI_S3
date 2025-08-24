@@ -3,24 +3,16 @@ package bd.projeto;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Scanner;
 
 import bd.projeto.config.Connector;
 
 public class Main {
-    public static void main(String[] args) throws SQLException {
-        try (Scanner sc = new Scanner(System.in)) {
-			System.out.println("1 - Testar conexão\n2 - Rodar menu");
-			int opcao = sc.nextInt();
 
-			if (opcao == 1) {
-			    testarConexao();
-			} else if (opcao == 2) {
-			    Menu.main(args);
-			}
-		}
+    public static void main(String[] args) throws SQLException {
+        Menu.main(args);
     }
 
+    // Esse método agora está dentro da classe
     private static void testarConexao() {
         try (Connection con = Connector.getConnection()) {
             ResultSet result = con.createStatement().executeQuery("SHOW TABLES;");
