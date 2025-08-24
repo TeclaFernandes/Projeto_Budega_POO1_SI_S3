@@ -14,11 +14,11 @@ public class Main {
 		/* Exemplo de uso */
 		try {
 			Connection con = Connector.getConnection();
-			ResultSet result = con.createStatement().executeQuery("SHOW DATABASES;");
+			ResultSet result = con.createStatement().executeQuery("SHOW TABLES;");
 			
 			while (result.next()) {
 				
-				System.out.println(result.getString("database"));
+				System.out.println(result.getString("Tables_in_budega"));
 			}
 
 		}

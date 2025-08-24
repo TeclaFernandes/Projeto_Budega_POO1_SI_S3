@@ -15,7 +15,7 @@ import java.sql.SQLException;
  * */
 public class Connector {
 	
-	private static final String url = "jdbc:mysql://localhost/nome_do_seu_banco";		// Substituir pela URL do seu banco
+	private static final String url = "jdbc:mysql://localhost/budega";		// Substituir pela URL do seu banco
 	private static final String user = "root";						// Usuario root
 	private static final String psswrd = "";						// Caso o banco tenha uma senha
 	
