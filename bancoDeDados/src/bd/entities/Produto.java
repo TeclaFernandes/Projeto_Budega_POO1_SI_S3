@@ -6,14 +6,14 @@ public class Produto {
 	
 	private LocalDate data_de_entrada;
 	private LocalDate data_de_validade;
-	private String especie;
+	private Especie especie;			// Enum Especie
 	private String nome;
 	private float preco;
 	
 	/* Chave estrangeira fornecedor(documento) */
 	private int cod_fornecedor;
 
-	public Produto(LocalDate data_de_entrada, LocalDate data_de_validade, String especie, String nome, float preco,
+	public Produto(LocalDate data_de_entrada, LocalDate data_de_validade, Especie especie, String nome, float preco,
 			int cod_fornecedor) {
 		
 		this.data_de_entrada = data_de_entrada;
@@ -24,7 +24,7 @@ public class Produto {
 		this.cod_fornecedor = cod_fornecedor;
 	}
 
-	public Produto(LocalDate data_de_validade, String especie, String nome, float preco, int cod_fornecedor) {
+	public Produto(LocalDate data_de_validade, Especie especie, String nome, float preco, int cod_fornecedor) {
 		
 		this.data_de_entrada = LocalDate.now();
 		this.data_de_validade = data_de_validade;
@@ -51,10 +51,10 @@ public class Produto {
 	}
 
 	public String getEspecie() {
-		return especie;
+		return especie.getValor();
 	}
 
-	public void setEspecie(String especie) {
+	public void setEspecie(Especie especie) {
 		this.especie = especie;
 	}
 
