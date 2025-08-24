@@ -49,12 +49,14 @@ public class Menu {
         }
     }
 
+    // ----- MENU CLIENTE -----
     private static void menuCliente(ClienteDAO clienteDAO) {
         System.out.println("\n--- Clientes ---");
         System.out.println("1 - Cadastrar");
         System.out.println("2 - Pesquisar");
         System.out.println("3 - Atualizar");
         System.out.println("4 - Deletar");
+        System.out.println("5 - Listar todos");
         System.out.print("Escolha: ");
         int opc = Integer.parseInt(sc.nextLine());
 
@@ -71,7 +73,8 @@ public class Menu {
                 System.out.print("Documento para pesquisar: ");
                 String doc = sc.nextLine();
                 List<Cliente> clientes = clienteDAO.pesquisar(new Cliente(doc, ""));
-                clientes.forEach(c -> System.out.println(c.getDocumento() + " - " + c.getNome()));
+                System.out.printf("%-20s %-30s%n", "DOCUMENTO", "NOME");
+                clientes.forEach(c -> System.out.printf("%-20s %-30s%n", c.getDocumento(), c.getNome()));
             }
             case 3 -> {
                 System.out.print("Documento do cliente: ");
@@ -87,15 +90,22 @@ public class Menu {
                 clienteDAO.deletar(new Cliente(doc, ""));
                 System.out.println("Cliente deletado!");
             }
+            case 5 -> {
+                List<Cliente> clientes = clienteDAO.listarTodos(); // Mudança aqui
+                System.out.printf("%-20s %-30s%n", "DOCUMENTO", "NOME");
+                clientes.forEach(c -> System.out.printf("%-20s %-30s%n", c.getDocumento(), c.getNome()));
+            }
         }
     }
 
+    // ----- MENU FORNECEDOR -----
     private static void menuFornecedor(FornecedorDAO fornecedorDAO) {
         System.out.println("\n--- Fornecedores ---");
         System.out.println("1 - Cadastrar");
         System.out.println("2 - Pesquisar");
         System.out.println("3 - Atualizar");
         System.out.println("4 - Deletar");
+        System.out.println("5 - Listar todos");
         System.out.print("Escolha: ");
         int opc = Integer.parseInt(sc.nextLine());
 
@@ -114,7 +124,8 @@ public class Menu {
                 System.out.print("Nome ou Documento: ");
                 String chave = sc.nextLine();
                 List<Fornecedor> fornecedores = fornecedorDAO.pesquisar(new Fornecedor(chave, chave, ""));
-                fornecedores.forEach(f -> System.out.println(f.getDocumento() + " - " + f.getNome() + " - " + f.getDivisao()));
+                System.out.printf("%-20s %-30s %-20s%n", "DOCUMENTO", "NOME", "DIVISÃO");
+                fornecedores.forEach(f -> System.out.printf("%-20s %-30s %-20s%n", f.getDocumento(), f.getNome(), f.getDivisao()));
             }
             case 3 -> {
                 System.out.print("Documento: ");
@@ -132,15 +143,22 @@ public class Menu {
                 fornecedorDAO.deletar(new Fornecedor(doc, "", ""));
                 System.out.println("Fornecedor deletado!");
             }
+            case 5 -> {
+                List<Fornecedor> fornecedores = fornecedorDAO.listarTodos(); // Mudança aqui
+                System.out.printf("%-20s %-30s %-20s%n", "DOCUMENTO", "NOME", "DIVISÃO");
+                fornecedores.forEach(f -> System.out.printf("%-20s %-30s %-20s%n", f.getDocumento(), f.getNome(), f.getDivisao()));
+            }
         }
     }
 
+    // ----- MENU FUNCIONÁRIO -----
     private static void menuFuncionario(FuncionarioDAO funcionarioDAO) throws SQLException {
         System.out.println("\n--- Funcionários ---");
         System.out.println("1 - Cadastrar");
         System.out.println("2 - Pesquisar");
         System.out.println("3 - Atualizar");
         System.out.println("4 - Deletar");
+        System.out.println("5 - Listar todos");
         System.out.print("Escolha: ");
         int opc = Integer.parseInt(sc.nextLine());
 
@@ -161,7 +179,8 @@ public class Menu {
                 System.out.print("CPF: ");
                 String cpf = sc.nextLine();
                 List<Funcionario> funcionarios = funcionarioDAO.pesquisar(new Funcionario(cpf, "", "", ""));
-                funcionarios.forEach(f -> System.out.println(f.getCpf() + " - " + f.getNome()));
+                System.out.printf("%-15s %-25s %-20s %-20s%n", "CPF", "NOME", "FUNÇÃO", "DIVISÃO");
+                funcionarios.forEach(f -> System.out.printf("%-15s %-25s %-20s %-20s%n", f.getCpf(), f.getNome(), f.getFuncao(), f.getDivisao()));
             }
             case 3 -> {
                 System.out.print("CPF: ");
@@ -181,15 +200,22 @@ public class Menu {
                 funcionarioDAO.deletar(new Funcionario(cpf, "", "", ""));
                 System.out.println("Funcionário deletado!");
             }
+            case 5 -> {
+                List<Funcionario> funcionarios = funcionarioDAO.listarTodos(); // Mudança aqui
+                System.out.printf("%-15s %-25s %-20s %-20s%n", "CPF", "NOME", "FUNÇÃO", "DIVISÃO");
+                funcionarios.forEach(f -> System.out.printf("%-15s %-25s %-20s %-20s%n", f.getCpf(), f.getNome(), f.getFuncao(), f.getDivisao()));
+            }
         }
     }
 
+    // ----- MENU PRODUTO -----
     private static void menuProduto(ProdutoDAO produtoDAO) {
         System.out.println("\n--- Produtos ---");
         System.out.println("1 - Cadastrar");
         System.out.println("2 - Pesquisar");
         System.out.println("3 - Atualizar");
         System.out.println("4 - Deletar");
+        System.out.println("5 - Listar todos");
         System.out.print("Escolha: ");
         int opc = Integer.parseInt(sc.nextLine());
 
@@ -205,7 +231,7 @@ public class Menu {
                 System.out.print("Validade (AAAA-MM-DD): ");
                 LocalDate validade = LocalDate.parse(sc.nextLine());
                 System.out.print("Fornecedor (documento): ");
-                int codFornecedor = Integer.parseInt(sc.nextLine());
+                String codFornecedor = sc.nextLine(); // agora é String
 
                 Produto produto = new Produto(LocalDate.now(), validade, especie, nome, preco, codFornecedor);
                 produtoDAO.salvar(produto);
@@ -214,23 +240,32 @@ public class Menu {
             case 2 -> {
                 System.out.print("Nome para pesquisar: ");
                 String nome = sc.nextLine();
-                List<Produto> produtos = produtoDAO.pesquisar(new Produto(LocalDate.now(), LocalDate.now().plusDays(1), Especie.ALIMENTO, nome, 0, 0));
-                produtos.forEach(p -> System.out.println(p.getNome() + " - " + p.getEspecie() + " - R$" + p.getPreco()));
+                List<Produto> produtos = produtoDAO.pesquisar(new Produto(LocalDate.now(), LocalDate.now().plusDays(1),
+                        Especie.ALIMENTO, nome, 0, ""));
+                System.out.printf("%-30s %-15s %-10s%n", "NOME", "ESPÉCIE", "PREÇO");
+                produtos.forEach(p -> System.out.printf("%-30s %-15s R$%-10.2f%n", p.getNome(), p.getEspecie(), p.getPreco()));
             }
             case 3 -> {
                 System.out.print("Nome do produto: ");
                 String nome = sc.nextLine();
                 System.out.print("Novo preço: ");
                 float preco = Float.parseFloat(sc.nextLine());
-                Produto p = new Produto(LocalDate.now(), LocalDate.now().plusDays(30), Especie.ALIMENTO, nome, preco, 0);
+                Produto p = new Produto(LocalDate.now(), LocalDate.now().plusDays(30), Especie.ALIMENTO, nome, preco, "");
                 produtoDAO.atualizar(p);
                 System.out.println("Produto atualizado!");
             }
             case 4 -> {
                 System.out.print("Nome do produto: ");
                 String nome = sc.nextLine();
-                produtoDAO.deletar(new Produto(LocalDate.now(), LocalDate.now().plusDays(1), Especie.ALIMENTO, nome, 0, 0));
+                produtoDAO.deletar(new Produto(LocalDate.now(), LocalDate.now().plusDays(1),
+                        Especie.ALIMENTO, nome, 0, ""));
                 System.out.println("Produto deletado!");
+            }
+            case 5 -> {
+                List<Produto> produtos = produtoDAO.listarTodos();
+                System.out.printf("%-30s %-15s %-10s %-20s%n", "NOME", "ESPÉCIE", "PREÇO", "FORNECEDOR");
+                produtos.forEach(p -> System.out.printf("%-30s %-15s R$%-10.2f %-20s%n",
+                        p.getNome(), p.getEspecie(), p.getPreco(), p.getCod_fornecedor()));
             }
         }
     }

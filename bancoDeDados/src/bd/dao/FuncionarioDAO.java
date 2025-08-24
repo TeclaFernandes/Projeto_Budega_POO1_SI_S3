@@ -2,11 +2,13 @@ package bd.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
 import bd.entities.Funcionario;
+import bd.projeto.config.Connector;
 
 public class FuncionarioDAO extends AbstractDAO<Funcionario>{
 
@@ -89,4 +91,29 @@ public class FuncionarioDAO extends AbstractDAO<Funcionario>{
 	        System.out.println("Erro ao deletar funcionário: " + e);
 	    }
 	}
+
+	public List<Funcionario> listarTodos() {
+	    List<Funcionario> funcionarios = new ArrayList<>();
+	    String query = "SELECT * FROM funcionario";
+
+	    try (Connection conn = Connector.getConnection();
+	         PreparedStatement stmt = conn.prepareStatement(query);
+	         ResultSet rs = stmt.executeQuery()) {
+
+	        while (rs.next()) {
+	            funcionarios.add(new Funcionario(
+	                rs.getString("cpf"),
+	                rs.getString("nome"),
+	                rs.getString("funcao"),
+	                rs.getString("divisao")
+	            ));
+	        }
+
+	    } catch (SQLException e) {
+	        System.out.println("Erro ao listar funcionários: " + e);
+	    }
+
+	    return funcionarios;
+	}
+
 }

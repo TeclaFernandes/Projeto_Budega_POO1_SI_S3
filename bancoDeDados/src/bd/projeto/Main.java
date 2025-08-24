@@ -12,7 +12,6 @@ public class Main {
         Menu.main(args);
     }
 
-    // Esse método agora está dentro da classe
     private static void testarConexao() {
         try (Connection con = Connector.getConnection()) {
             ResultSet result = con.createStatement().executeQuery("SHOW TABLES;");

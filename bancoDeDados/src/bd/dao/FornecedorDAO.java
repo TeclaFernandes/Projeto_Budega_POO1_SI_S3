@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import bd.entities.Fornecedor;
+import bd.projeto.config.Connector;
 
 public class FornecedorDAO extends AbstractDAO<Fornecedor> {
 
@@ -88,4 +89,28 @@ public class FornecedorDAO extends AbstractDAO<Fornecedor> {
             System.out.println("Erro ao deletar fornecedor: " + e);
         }
     }
+
+    public List<Fornecedor> listarTodos() {
+        List<Fornecedor> fornecedores = new ArrayList<>();
+        String query = "SELECT * FROM fornecedor";
+
+        try (Connection conn = Connector.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                fornecedores.add(new Fornecedor(
+                    rs.getString("documento"),
+                    rs.getString("nome"),
+                    rs.getString("divisao")
+                ));
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao listar fornecedores: " + e);
+        }
+
+        return fornecedores;
+    }
+
 }

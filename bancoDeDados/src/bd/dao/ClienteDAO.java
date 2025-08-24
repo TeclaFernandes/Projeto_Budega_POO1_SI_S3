@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import bd.entities.Cliente;
+import bd.projeto.config.Connector;
 
 public class ClienteDAO extends AbstractDAO<Cliente> {
 
@@ -77,4 +78,25 @@ public class ClienteDAO extends AbstractDAO<Cliente> {
             System.out.println("Erro ao deletar cliente: " + e);
         }
     }
+
+ // Exemplo para ClienteDAO
+    public List<Cliente> listarTodos() {
+        List<Cliente> clientes = new ArrayList<>();
+        String query = "SELECT * FROM cliente";
+
+        try (Connection conn = Connector.getConnection();
+             PreparedStatement stmt = conn.prepareStatement(query);
+             ResultSet rs = stmt.executeQuery()) {
+
+            while (rs.next()) {
+                clientes.add(new Cliente(rs.getString("documento"), rs.getString("nome")));
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Erro ao listar clientes: " + e);
+        }
+
+        return clientes;
+    }
+
 }
