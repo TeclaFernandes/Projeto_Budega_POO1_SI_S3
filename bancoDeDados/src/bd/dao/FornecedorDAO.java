@@ -12,7 +12,7 @@ public class FornecedorDAO extends AbstractDAO<Fornecedor>{
 	public void salvar(Fornecedor fornecedor) throws SQLException {
 
 		Connection conn = getConnection();
-		int documentoSalvar = fornecedor.getDocumento();
+		String documentoSalvar = fornecedor.getDocumento();
 		String nomeSalvar = fornecedor.getNome();
 		String divisaoSalvar = fornecedor.getDivisao();
 		

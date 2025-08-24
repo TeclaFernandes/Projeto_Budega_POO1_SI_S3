@@ -2,13 +2,13 @@ CREATE DATABASE IF NOT EXISTS budega;
 USE budega;
 
 CREATE TABLE IF NOT EXISTS fornecedor(
-	documento INT PRIMARY KEY,
+	documento VARCHAR(20) PRIMARY KEY,
     nome VARCHAR(20) NOT NULL,
     divisao VARCHAR(15) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS funcionario(
-	cpf int PRIMARY KEY,
+	cpf VARCHAR(20) PRIMARY KEY,
     nome VARCHAR(20) NOT NULL,
     funcao VARCHAR(20) NOT NULL,
     divisao VARCHAR(20) NOT NULL
@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS produto(
 );
 
 CREATE TABLE IF NOT EXISTS cliente(
-	documento INT PRIMARY KEY,
+	documento VARCHAR(20) PRIMARY KEY,
     nome VARCHAR(15) NOT NULL
 );
 

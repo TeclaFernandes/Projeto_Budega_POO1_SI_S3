@@ -12,7 +12,7 @@ public class FuncionarioDAO extends AbstractDAO<Funcionario>{
 	public void salvar(Funcionario funcionario) throws SQLException {
 		
 		Connection conn = getConnection();
-		int cpfSalvar = funcionario.getCpf();
+		String cpfSalvar = funcionario.getCpf();
 		String nomeSalvar = funcionario.getNome();
 		String funcaoSalvar = funcionario.getFuncao();
 		String divisaoSalvar = funcionario.getDivisao();

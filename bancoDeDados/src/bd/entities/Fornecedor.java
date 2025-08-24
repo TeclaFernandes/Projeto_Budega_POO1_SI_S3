@@ -2,21 +2,21 @@ package bd.entities;
 
 public class Fornecedor {
 
-	private int documento;
+	private String documento;
 	private String nome;
 	private String divisao;
 	
-	public Fornecedor(int documento, String nome, String divisao) {
+	public Fornecedor(String documento, String nome, String divisao) {
 		super();
 		this.documento = documento;
 		this.nome = nome;
 		this.divisao = divisao;
 	}
 	
-	public int getDocumento() {
+	public String getDocumento() {
 		return documento;
 	}
-	public void setDocumento(int documento) {
+	public void setDocumento(String documento) {
 		this.documento = documento;
 	}
 	public String getNome() {

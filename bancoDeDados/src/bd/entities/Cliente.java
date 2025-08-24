@@ -3,19 +3,23 @@ package bd.entities;
 public class Cliente {
 	
 	
-	private int documento;
+	private String documento;
 	private String nome;
 	
 	
-	public Cliente(int documento, String nome) {
+	public Cliente(String documento, String nome) {
 		this.documento = documento;
 		this.nome = nome;
 	}
 	
-	public int getDocumento() {
+	public Cliente(String nome) {
+		this.nome = nome;
+	}
+	
+	public String getDocumento() {
 		return documento;
 	}
-	public void setDocumento(int documento) {
+	public void setDocumento(String documento) {
 		this.documento = documento;
 	}
 	public String getNome() {

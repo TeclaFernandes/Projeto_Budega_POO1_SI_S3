@@ -2,12 +2,12 @@ package bd.entities;
 
 public class Funcionario {
 
-	private int cpf;
+	private String cpf;
 	private String nome;
 	private String funcao;
 	private String divisao;
 	
-	public Funcionario(int cpf, String nome, String funcao, String divisao) {
+	public Funcionario(String cpf, String nome, String funcao, String divisao) {
 		super();
 		this.cpf = cpf;
 		this.nome = nome;
@@ -15,10 +15,10 @@ public class Funcionario {
 		this.divisao = divisao;
 	}
 	
-	public int getCpf() {
+	public String getCpf() {
 		return cpf;
 	}
-	public void setCpf(int cpf) {
+	public void setCpf(String cpf) {
 		this.cpf = cpf;
 	}
 	public String getNome() {
