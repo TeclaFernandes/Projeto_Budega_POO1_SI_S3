@@ -5,7 +5,7 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDate;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,12 +28,14 @@ public class ProdutoDAO extends AbstractDAO<Produto> {
             stmt.setString(3, produto.getEspecie());
             stmt.setString(4, produto.getNome());
             stmt.setFloat(5, produto.getPreco());
-            stmt.setNString(6, produto.getCod_fornecedor()); // Corrigido para long
+            stmt.setString(6, produto.getCod_fornecedor());
 
             stmt.executeUpdate();
 
+        } catch (SQLIntegrityConstraintViolationException e) {
+            throw new RuntimeException("Fornecedor informado não existe. Cadastre o fornecedor primeiro!");
         } catch (SQLException e) {
-            System.out.println("Erro ao salvar produto: " + e);
+            throw new RuntimeException("Erro ao salvar produto: " + e.getMessage());
         }
     }
 
@@ -57,12 +59,12 @@ public class ProdutoDAO extends AbstractDAO<Produto> {
                         Especie.fromString(rs.getString("especie")),
                         rs.getString("nome"),
                         rs.getFloat("preco"),
-                        rs.getString("cod_fornecedor") // Corrigido para long
+                        rs.getString("cod_fornecedor")
                 ));
             }
 
         } catch (SQLException e) {
-            System.out.println("Erro ao realizar query produtos: " + e);
+            System.out.println("Erro ao realizar query produtos: " + e.getMessage());
         }
 
         return produtos;
@@ -86,7 +88,7 @@ public class ProdutoDAO extends AbstractDAO<Produto> {
             stmt.executeUpdate();
 
         } catch (SQLException e) {
-            System.out.println("Erro ao atualizar produto: " + e);
+            System.out.println("Erro ao atualizar produto: " + e.getMessage());
         }
     }
 
@@ -101,7 +103,7 @@ public class ProdutoDAO extends AbstractDAO<Produto> {
             stmt.executeUpdate();
 
         } catch (SQLException e) {
-            System.out.println("Erro ao apagar linha produto: " + e);
+            System.out.println("Erro ao apagar produto: " + e.getMessage());
         }
     }
 
@@ -115,17 +117,17 @@ public class ProdutoDAO extends AbstractDAO<Produto> {
 
             while (rs.next()) {
                 produtos.add(new Produto(
-                        rs.getDate("data_de_entrada").toLocalDate(),  // Corrigido
-                        rs.getDate("data_de_validade").toLocalDate(), // Corrigido
+                        rs.getDate("data_de_entrada").toLocalDate(),
+                        rs.getDate("data_de_validade").toLocalDate(),
                         Especie.fromString(rs.getString("especie")),
                         rs.getString("nome"),
                         rs.getFloat("preco"),
-                        rs.getString("cod_fornecedor")                 // Corrigido
+                        rs.getString("cod_fornecedor")
                 ));
             }
 
         } catch (SQLException e) {
-            System.out.println("Erro ao listar produtos: " + e);
+            System.out.println("Erro ao listar produtos: " + e.getMessage());
         }
 
         return produtos;

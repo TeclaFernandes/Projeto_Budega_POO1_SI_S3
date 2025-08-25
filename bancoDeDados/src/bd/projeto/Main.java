@@ -12,7 +12,8 @@ public class Main {
         Menu.main(args);
     }
 
-    private static void testarConexao() {
+    @SuppressWarnings("unused")
+	private static void testarConexao() {
         try (Connection con = Connector.getConnection()) {
             ResultSet result = con.createStatement().executeQuery("SHOW TABLES;");
             while (result.next()) {
