@@ -21,9 +21,15 @@ public class ClienteDAO extends AbstractDAO<Cliente> {
             stmt.setString(1, cliente.getDocumento());
             stmt.setString(2, cliente.getNome());
             stmt.executeUpdate();
-
+            System.out.println("✅ Cliente cadastrado!");
+            
         } catch (SQLException e) {
-            System.out.println("Erro ao salvar cliente: " + e);
+        	if (e.getErrorCode() == 1062) {
+                System.out.println("Erro: Já existe um registro com o mesmo documento.");
+                
+            }
+        	
+        	else System.out.println("Erro ao salvar cliente: " + e);
         }
     }
 
@@ -44,7 +50,10 @@ public class ClienteDAO extends AbstractDAO<Cliente> {
             }
 
         } catch (SQLException e) {
+    
             System.out.println("Erro ao pesquisar cliente: " + e);
+        	return null;
+        	
         }
 
         return clientes;

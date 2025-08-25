@@ -31,6 +31,11 @@ public class Produto {
         this.preco = preco;
         this.cod_fornecedor = cod_fornecedor;
     }
+    
+    public Produto(String nome) {
+    	this.nome = nome;
+    	
+    }
 
     public LocalDate getData_de_entrada() { return data_de_entrada; }
     public void setData_de_entrada(LocalDate data_de_entrada) { this.data_de_entrada = data_de_entrada; }

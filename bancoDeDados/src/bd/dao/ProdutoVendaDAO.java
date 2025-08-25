@@ -2,7 +2,9 @@ package bd.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 import bd.entities.ProdutoVenda;
@@ -27,35 +29,59 @@ public class ProdutoVendaDAO extends AbstractDAO<ProdutoVenda>{
 		}
 	}
 
-	
-	/* OBS.: 
-	 * 
-	 * Em vez de retornar a tabela, botei para dar um join entre produtos e vendas
-	 * 
-	 * */
 	@Override
-	public List<ProdutoVenda> pesquisar(ProdutoVenda t) throws SQLException {
+	public List<ProdutoVenda> pesquisar(ProdutoVenda prodVenda) throws SQLException {
 		
-		// TODO: Fazer querry
-		String querry = "";
+		String querry =  "SELECT * FROM produto_venda WHERE (cod_produto = ? OR cod_venda = ?);";
+		ProdutoVenda pv;
+		List<ProdutoVenda> listapv = new ArrayList<ProdutoVenda>();
+		
 		try (Connection conn = getConnection(); PreparedStatement stmt = conn.prepareStatement(querry)) {
 			
+			stmt.setInt(1, prodVenda.getCod_produto());
+			stmt.setInt(2, prodVenda.getCod_venda());
+			
+			ResultSet rs = stmt.executeQuery();
+			
+			while (rs.next()) {
+				pv = new ProdutoVenda(rs.getInt("cod_venda"), rs.getInt("cod_produto"));
+				listapv.add(pv);
+			}
 			
 		}
+		
+		catch (SQLException e) {
+			
+			System.out.println("Erro ao buscar produtos venda" + e);
+			return null;
+		} 
 	
 		return null;
 	}
 
 	@Override
 	public void atualizar(ProdutoVenda t) throws SQLException {
-		// TODO Auto-generated method stub
+		// TODO inserir metodo atualizar
 		
 	}
 
 	@Override
-	public void deletar(ProdutoVenda t) throws SQLException {
-		// TODO Auto-generated method stub
+	public void deletar(ProdutoVenda prodVenda) throws SQLException {
 		
+		String querry = "DELETE FROM produto_venta WHERE (cod_produto = ? AND cod_venda = ?)";
+		try (Connection conn = getConnection(); PreparedStatement stmt = conn.prepareStatement(querry)) {
+			
+			stmt.setInt(1, prodVenda.getCod_produto());
+			stmt.setInt(2, prodVenda.getCod_venda());
+			
+			stmt.executeUpdate();
+			
+		}
+		
+		catch (SQLException e) {
+			
+			System.out.println("Erro ao buscar produtos venda" + e);
+		} 
 	}
 	
 	

@@ -31,6 +31,7 @@ public class ProdutoDAO extends AbstractDAO<Produto> {
             stmt.setString(6, produto.getCod_fornecedor());
 
             stmt.executeUpdate();
+            System.out.println("✅ Produto cadastrado com sucesso!");
 
         } catch (SQLIntegrityConstraintViolationException e) {
             throw new RuntimeException("Fornecedor informado não existe. Cadastre o fornecedor primeiro!");
@@ -42,13 +43,12 @@ public class ProdutoDAO extends AbstractDAO<Produto> {
     @Override
     public List<Produto> pesquisar(Produto produto) {
         List<Produto> produtos = new ArrayList<>();
-        String query = "SELECT * FROM produto WHERE especie = ? OR nome LIKE ?";
+        String query = "SELECT * FROM produto WHERE nome LIKE ?";
 
         try (Connection conn = getConnection(); 
              PreparedStatement stmt = conn.prepareStatement(query)) {
 
-            stmt.setString(1, produto.getEspecie());
-            stmt.setString(2, "%" + produto.getNome() + "%");
+            stmt.setString(1, "%" + produto.getNome() + "%");
 
             ResultSet rs = stmt.executeQuery();
 
@@ -64,7 +64,11 @@ public class ProdutoDAO extends AbstractDAO<Produto> {
             }
 
         } catch (SQLException e) {
-            System.out.println("Erro ao realizar query produtos: " + e.getMessage());
+        	
+        	if (e.getErrorCode() == 1062) {
+                System.out.println("Erro: Já existe um registro com essa chave primária.");
+            }
+        	else System.out.println("Erro ao realizar query produtos: " + e.getMessage());
         }
 
         return produtos;
@@ -89,6 +93,8 @@ public class ProdutoDAO extends AbstractDAO<Produto> {
 
         } catch (SQLException e) {
             System.out.println("Erro ao atualizar produto: " + e.getMessage());
+            
+            
         }
     }
 

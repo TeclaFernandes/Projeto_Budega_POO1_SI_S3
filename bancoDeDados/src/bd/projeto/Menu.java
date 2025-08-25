@@ -103,8 +103,7 @@ public class Menu {
                 case 1 -> {
                     String doc = lerString("Documento: ");
                     String nome = lerString("Nome: ");
-                    clienteDAO.salvar(new Cliente(doc, nome));
-                    System.out.println("Cliente cadastrado!");
+                    clienteDAO.salvar(new Cliente(doc, nome));            
                 }
                 case 2 -> {
                     String doc = lerString("Documento para pesquisar: ");
@@ -152,7 +151,7 @@ public class Menu {
                     String nome = lerString("Nome: ");
                     String divisao = lerString("Divisão: ");
                     fornecedorDAO.salvar(new Fornecedor(doc, nome, divisao));
-                    System.out.println("Fornecedor cadastrado!");
+                    
                 }
                 case 2 -> {
                     String chave = lerString("Nome ou Documento: ");
@@ -202,7 +201,7 @@ public class Menu {
                     String funcao = lerString("Função: ");
                     String divisao = lerString("Divisão: ");
                     funcionarioDAO.salvar(new Funcionario(cpf, nome, funcao, divisao));
-                    System.out.println("Funcionário cadastrado!");
+                    
                 }
                 case 2 -> {
                     String cpf = lerString("CPF: ");
@@ -257,7 +256,7 @@ public class Menu {
 
                     Produto produto = new Produto(LocalDate.now(), validade, especie, nome, preco, codFornecedor);
                     produtoDAO.salvar(produto);
-                    System.out.println("✅ Produto cadastrado com sucesso!");
+                    
                 }
                 case 2 -> {
                     String nome = lerString("Nome para pesquisar: ");

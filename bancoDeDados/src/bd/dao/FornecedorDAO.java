@@ -24,8 +24,15 @@ public class FornecedorDAO extends AbstractDAO<Fornecedor> {
             stmt.setString(3, fornecedor.getDivisao());
 
             stmt.executeUpdate();
+            System.out.println("✅ Fornecedor cadastrado!");
+
         } catch (SQLException e) {
-            System.out.println("Erro ao salvar fornecedor: " + e);
+        	
+        	if (e.getErrorCode() == 1062) {
+                System.out.println("Erro: Já existe um registro com o mesmo documento.");
+                
+            }
+        	else System.out.println("Erro ao salvar fornecedor: " + e);
         }
     }
 

@@ -25,11 +25,17 @@ public class FuncionarioDAO extends AbstractDAO<Funcionario>{
 		
 		stmt.executeUpdate();
 		
+		System.out.println("✅ Funcionário cadastrado!");
 		}
 		
 		catch (SQLException e) {
 			
-			System.out.println("Erro ao salvar funcionairo: " + e);
+        	if (e.getErrorCode() == 1062) {
+                System.out.println("Erro: Já existe um registro com o mesmo documento.");
+                
+            }
+        	
+        	else System.out.println("Erro ao salvar funcionairo: " + e);
 		}
 		
 	}
